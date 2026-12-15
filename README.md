@@ -13,7 +13,7 @@ while True:
     # train.py  loss.backward()
 
     重み = 重み - 学習率 * 傾き
-    # train.py  optimizer.step()  (AdamW)
+    # train.py  optimizer.step()
 ```
 
 学習結果とは重みの数値のこと。重みが次の文字の確率を決めるから。
