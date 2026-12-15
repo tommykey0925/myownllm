@@ -7,7 +7,7 @@ for step in range(cfg.max_iters):  # train.py
 
     # 誤差 = 正解と比較(予測, 正解)
     # model.py 内で実行
-    # loss = F.cross_entropy(logits.view(B * T, V), targets.view(B * T))
+    loss = F.cross_entropy(logits.view(B * T, V), targets.view(B * T))
 
     # 傾き = 微分(誤差, 重み)
     optimizer.zero_grad(set_to_none=True)  # train.py（前回の傾きをクリア）
