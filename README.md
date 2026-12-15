@@ -8,10 +8,14 @@ while True:
     誤差 = 正解と比較(予測, 正解)
     # model.py  loss = F.cross_entropy(logits.view(B * T, V), targets.view(B * T))
 
+    # 傾きとは、重みを少し増やしたときに誤差がどれくらい増減するか。
+    # 誤差を減らすには重みを増やせばいいのか、減らせばいいのかを知りたい。
     傾き = 微分(誤差, 重み)
     # train.py  optimizer.zero_grad(set_to_none=True)
     # train.py  loss.backward()
 
+    # 学習率とは、傾きに掛ける倍率。
+    # 傾きをそのまま引くと重みが変わりすぎて、かえって誤差が増えることがある。
     重み = 重み - 学習率 * 傾き
     # train.py  optimizer.step()
 ```
