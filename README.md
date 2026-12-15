@@ -25,7 +25,7 @@ while True:
 
 重みとは、LLMが次の文字を予測するのに使う数字。
 
-70BのLLMには、この数字が700億個ある。1個16bitのfloat型なら、
+70BのLLMには、この数字が700億個ある。大概1個16bitのfloat型
 
 ```plaintext
 16bit = 2バイト
