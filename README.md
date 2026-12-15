@@ -2,10 +2,10 @@
 while True:
 # train.py  for step in range(cfg.max_iters):
 
-    予測 = LLM(入力, 重み)
+    次の文字の候補ごとの点数 = LLM(入力, 重み)
     # train.py  _, loss = model(xb, yb)
 
-    誤差 = 正解と比較(予測, 正解)
+    誤差 = 正解と比較(次の文字の候補ごとの点数, 正解)
     # model.py  loss = F.cross_entropy(logits.view(B * T, V), targets.view(B * T))
 
     # 傾きは重みを1変えたときに誤差がどれだけ変わるか
