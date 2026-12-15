@@ -1,11 +1,13 @@
+## 学習
+
 ```python
 while True:
 # train.py  for step in range(cfg.max_iters):
 
-    次の文字の候補ごとの点数 = LLM(入力, 重み)
+    点数一覧 = LLM(入力, 重み)
     # train.py  _, loss = model(xb, yb)
 
-    誤差 = 正解と比較(次の文字の候補ごとの点数, 正解)
+    誤差 = 正解と比較(点数一覧, 正解)
     # model.py  loss = F.cross_entropy(logits.view(B * T, V), targets.view(B * T))
 
     # 傾きは重みを1変えたときに誤差がどれだけ変わるか
@@ -22,6 +24,15 @@ while True:
 [「猫」の次の1文字を予測する例（整数だけで計算）](example.md)
 
 学習結果とは重みの数値のこと。重みが次の文字の確率を決めるから。
+
+## 推論
+
+```python
+点数一覧 = LLM(入力, 重み)
+次の文字 = 選択(点数一覧)
+```
+
+この例では、点数が一番高い文字を選ぶ。
 
 ## 重みとは
 
